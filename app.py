@@ -34,7 +34,7 @@ def cargar_datos():
         df = df[df['Variable'] == 'PM2.5'].dropna(subset=['Promedio']).copy()
     
     if 'Año' in df.columns:
-        df['Año'] = pd.to_numeric(df['Año'], errors='coerce')
+        df['Año'] = df['Año'].astype(str).str.replace(',', '').astype(float).astype(int)
     return df
 
 df = cargar_datos()
